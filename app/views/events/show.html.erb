@@ -1,0 +1,35 @@
+<h1><%= @event.title %></h1>
+
+<p><strong>Description:</strong> <%= @event.description %></p>
+<p><strong>Location:</strong> <%= @event.location %></p>
+<p><strong>Starts At:</strong> <%= @event.start_time.strftime("%B %d, %Y %I:%M %p") %></p>
+<p><strong>Ends At:</strong> <%= @event.end_time.strftime("%B %d, %Y %I:%M %p") %></p>
+
+<hr>
+
+<h3>Booking</h3>
+<% if current_user %>
+  <% if @booking.present? %>
+    <p>You have already booked this event.</p>
+    <%= button_to "Cancel Booking",
+          event_booking_path(@event, @booking),
+          method: :delete,
+          class: "btn btn-danger" %>
+  <% else %>
+    <%= button_to "Book Event",
+          event_bookings_path(@event),
+          method: :post,
+          class: "btn btn-primary" %>
+  <% end %>
+<% else %>
+  <p>Please <%= link_to "Login", new_session_path %> to book this event.</p>
+<% end %>
+
+<hr>
+
+<h3>Attendees</h3>
+<ul>
+  <% @event.attendees.each do |attendee| %>
+    <li><%= attendee.name %></li>
+  <% end %>
+</ul>

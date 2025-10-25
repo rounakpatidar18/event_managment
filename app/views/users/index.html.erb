@@ -1,0 +1,13 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Users" %>
+<h1>Users</h1>
+
+<p>Logged in as: <%= current_user.email_address %></p>
+
+<%= link_to "Show user", user_path(current_user.id) %> | 
+<%= link_to "Create Event",new_user_event_path(current_user.id)%>  |
+<%= link_to "Show Events" ,user_events_path(current_user.id)%> |
+<%= button_to "Logout", session_path, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>  
+
+
